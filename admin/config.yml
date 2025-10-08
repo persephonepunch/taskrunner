@@ -1,0 +1,1431 @@
+backend:
+  name: git-gateway
+  accept_roles:
+    - admin
+    - editor
+  branch: master
+media_folder: theme/assets/images
+public_folder: /assets/images
+collections:
+  - name: pages
+    label: Pages
+    identifier_field: title
+    extension: md
+    create: false
+    delete: false
+    slug: '{{slug}}'
+    editor:
+      preview: false
+    folder: cms/pages
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Publish Date
+        name: date
+        widget: datetime
+      - label: Layout
+        widget: hidden
+        name: layout
+        default: '{{slug}}.html'
+      - &ref_0
+        label: Seo
+        name: seo
+        widget: object
+        collapsed: true
+        fields:
+          - label: Title
+            name: title
+            widget: string
+            required: false
+          - label: Description
+            name: description
+            widget: string
+            required: false
+          - label: No index
+            name: noindex
+            widget: boolean
+            default: false
+            required: false
+          - label: Open Graph Title
+            name: og:title
+            widget: string
+            required: false
+          - label: Open Graph Image
+            name: og:image
+            widget: image
+            required: false
+            media_library:
+              config:
+                multiple: false
+          - label: Twitter Title
+            name: twitter:title
+            widget: string
+            default: summary
+            required: false
+          - label: Twitter Card
+            name: twitter:card
+            widget: string
+            default: summary
+            required: false
+          - label: Twitter Site
+            name: twitter:site
+            widget: string
+            required: false
+          - label: Twitter Creator
+            name: twitter:creator
+            widget: string
+            required: false
+          - label: Twitter Image
+            name: twitter:image
+            widget: image
+            required: false
+            media_library:
+              config:
+                multiple: false
+          - label: Additional HTML tags
+            name: additional_tags
+            widget: text
+            required: false
+  - name: project_management
+    label: Project Managements
+    folder: cms/project-management
+    create: true
+    identifier_field: name
+    extension: md
+    slug: '{{slug}}'
+    fields:
+      - hint: ''
+        name: title
+        label: Project Name
+        widget: string
+        required: true
+      - hint: ''
+        name: created-on
+        label: Created On
+        widget: datetime
+        required: false
+      - hint: ''
+        name: updated-on
+        label: Updated On
+        widget: datetime
+        required: false
+      - hint: ''
+        name: published-on
+        label: Published On
+        widget: datetime
+        required: false
+      - label: Project Requirements
+        name: body
+        widget: markdown
+        required: false
+      - hint: Client Name
+        name: f_client-name
+        label: Client Name
+        widget: string
+        required: true
+      - hint: Client Address
+        name: f_client-address
+        label: Client Address
+        widget: string
+        required: false
+      - hint: Client Tax ID
+        name: f_client-tax-id
+        label: Client Tax ID
+        widget: string
+        required: false
+      - hint: Invoice Generate Date
+        name: f_invoice-generate-date
+        label: Invoice Generate Date
+        widget: datetime
+        required: false
+      - hint: Invoice Validation Date
+        name: f_invoice-validation-date
+        label: Invoice Validation Date
+        widget: datetime
+        required: false
+      - hint: Invoice Number
+        name: f_invoice-number
+        label: Invoice Number
+        widget: string
+        required: false
+      - hint: Hours Required
+        name: f_hours-required
+        label: Hours Required
+        widget: number
+        required: true
+      - hint: Due Date
+        name: f_due-date
+        label: Due Date
+        widget: datetime
+        required: true
+      - hint: Client Email
+        name: f_client-email
+        label: Client Email
+        widget: string
+        required: true
+      - hint: Attachments
+        name: f_attachments
+        label: Attachments
+        widget: object
+        required: false
+        fields:
+          - hint: ''
+            name: url
+            label: File
+            widget: file
+            required: false
+            allow_multiple: false
+      - hint: Project Cost
+        name: f_project-cost
+        label: Project Cost
+        widget: string
+        required: false
+      - hint: Currency
+        name: f_currency
+        label: Currency
+        widget: select
+        required: false
+        options:
+          - label: USD
+            value: USD
+          - label: AUD
+            value: AUD
+          - label: EU
+            value: EU
+          - label: DIN
+            value: DIN
+      - hint: Client Active
+        name: f_client-active
+        label: Client Active
+        widget: boolean
+        required: false
+        default: false
+      - hint: Invoice Received
+        name: f_invoice-received
+        label: Invoice Received
+        widget: boolean
+        required: false
+        default: false
+      - hint: Payment Received
+        name: f_payment-received
+        label: Payment Received
+        widget: boolean
+        required: false
+        default: false
+      - hint: Client Notes
+        name: f_client-notes
+        label: Client Notes
+        widget: markdown
+        required: false
+      - hint: Payment Stages
+        name: f_payment-stages
+        label: Payment Stages
+        widget: select
+        required: false
+        options:
+          - label: '1'
+            value: '1'
+          - label: '2'
+            value: '2'
+          - label: '3'
+            value: '3'
+          - label: '4'
+            value: '4'
+          - label: '5'
+            value: '5'
+          - label: '6'
+            value: '6'
+          - label: '7'
+            value: '7'
+          - label: '8'
+            value: '8'
+          - label: '9'
+            value: '9'
+          - label: '10'
+            value: '10'
+          - label: '11'
+            value: '11'
+          - label: '12'
+            value: '12'
+          - label: '13'
+            value: '13'
+          - label: '14'
+            value: '14'
+          - label: '15'
+            value: '15'
+          - label: '16'
+            value: '16'
+      - hint: Current Payment Stage
+        name: f_current-payment-stage
+        label: Current Payment Stage
+        widget: number
+        required: false
+      - hint: Payment Amount for current stage
+        name: f_payment-amount-for-current-stage
+        label: Payment Amount for current stage
+        widget: string
+        required: false
+      - hint: Follow Up?
+        name: f_follow-up
+        label: Follow Up?
+        widget: boolean
+        required: false
+        default: false
+      - hint: Upcoming Job
+        name: f_upcoming-job
+        label: Upcoming Job
+        widget: boolean
+        required: false
+        default: false
+      - hint: Currently Being Worked On
+        name: f_currently-being-worked-on
+        label: Currently Being Worked On
+        widget: boolean
+        required: false
+        default: false
+      - hint: Job Completed?
+        name: f_job-completed
+        label: Job Completed?
+        widget: boolean
+        required: false
+        default: false
+      - hint: Select Language
+        name: f_select-language
+        label: Select Language
+        widget: select
+        required: false
+        options:
+          - label: English
+            value: English
+          - label: German
+            value: German
+          - label: Serbian
+            value: Serbian
+      - hint: ''
+        name: f__noSearch
+        label: No Search
+        widget: boolean
+        required: false
+        default: false
+      - label: Tags
+        widget: hidden
+        name: tags
+        default: project-management
+      - label: Layout
+        widget: hidden
+        name: layout
+        default: '[project-management].html'
+      - label: Publish Date
+        name: date
+        widget: datetime
+      - *ref_0
+  - label: Theme Settings
+    name: settings
+    identifier_field: title
+    extension: json
+    create: false
+    delete: false
+    slug: '{{slug}}'
+    editor:
+      preview: false
+    files:
+      - label: General
+        name: site
+        file: cms/_data/settings/site.json
+        fields:
+          - label: Title
+            name: title
+            widget: hidden
+            default: General
+          - hint: Full domain url (needed for a correct sitemap file)
+            name: domain
+            label: Domain
+            widget: string
+            required: false
+          - name: favicon
+            label: Favicon
+            widget: image
+            allow_multiple: false
+            required: false
+          - name: apple_touch_icon
+            label: Apple Touch Icon
+            widget: image
+            allow_multiple: false
+            required: false
+          - name: header_additional_content
+            label: Additional Content Header
+            hint: Content here will be placed before </head> tag
+            widget: text
+            required: false
+          - name: footer_additional_content
+            label: Additional Content Footer
+            hint: Content here will be placed before </body> tag
+            widget: text
+            required: false
+          - name: images_optimization
+            label: Images Optimization
+            widget: object
+            collapsed: false
+            fields:
+              - label: Image Formats
+                name: formats
+                widget: select
+                multiple: true
+                options:
+                  - label: Avif
+                    value: avif
+                  - label: Webp
+                    value: webp
+              - label: Image Dimensions
+                name: dimensions
+                widget: select
+                multiple: true
+                options:
+                  - label: '500'
+                    value: 500
+                  - label: '800'
+                    value: 800
+                  - label: '1080'
+                    value: 1080
+                  - label: '1600'
+                    value: 1600
+                  - label: '2000'
+                    value: 2000
+                  - label: '2600'
+                    value: 2600
+      - label: Colors
+        name: colors
+        file: cms/_data/colors.json
+        fields:
+          - label: Title
+            name: title
+            widget: hidden
+            default: Colors
+      - label: Texts
+        name: texts
+        file: cms/_data/texts.json
+        fields:
+          - label: Title
+            name: title
+            widget: hidden
+            default: Texts
+          - hint: 'Original text: Client List, key: 55856fd3'
+            label: Text
+            name: 55856fd3
+            widget: string
+          - hint: 'Original text: Main Analytics, key: d339ddf'
+            label: Text
+            name: d339ddf
+            widget: string
+          - hint: 'Original text: Client Info List, key: -44231925'
+            label: Text
+            name: '-44231925'
+            widget: string
+          - hint: 'Original text: Active Jobs, key: 2134dd30'
+            label: Text
+            name: 2134dd30
+            widget: string
+          - hint: 'Original text: Follow Ups, key: -2184fb7'
+            label: Text
+            name: '-2184fb7'
+            widget: string
+          - hint: 'Original text: Up Coming Jobs, key: 5af3d470'
+            label: Text
+            name: 5af3d470
+            widget: string
+          - hint: 'Original text: Completed Jobs, key: 1df14d4b'
+            label: Text
+            name: 1df14d4b
+            widget: string
+          - hint: 'Original text: Jobs Calender, key: -79c7ebbc'
+            label: Text
+            name: '-79c7ebbc'
+            widget: string
+          - hint: 'Original text: Website Calculator, key: -18076419'
+            label: Text
+            name: '-18076419'
+            widget: string
+          - hint: 'Original text: Job Stats, key: 61f0223c'
+            label: Text
+            name: 61f0223c
+            widget: string
+          - hint: 'Original text: 0, key: 30'
+            label: Text
+            name: '30'
+            widget: string
+          - hint: 'Original text: Total Clients, key: -3ffdbf14'
+            label: Text
+            name: '-3ffdbf14'
+            widget: string
+          - hint: 'Original text: Active Clients, key: -30346112'
+            label: Text
+            name: '-30346112'
+            widget: string
+          - hint: 'Original text: More Info, key: -20028567'
+            label: Text
+            name: '-20028567'
+            widget: string
+          - hint: 'Original text: Monitoring, key: -1ac97f98'
+            label: Text
+            name: '-1ac97f98'
+            widget: string
+          - hint: 'Original text: Hours Required, key: -ad00a30'
+            label: Text
+            name: '-ad00a30'
+            widget: string
+          - hint: 'Original text: Hours Completed, key: 339b723a'
+            label: Text
+            name: 339b723a
+            widget: string
+          - hint: 'Original text: Income Earned, key: 7073cce'
+            label: Text
+            name: 7073cce
+            widget: string
+          - hint: 'Original text: DIN Earned, key: -164c71d2'
+            label: Text
+            name: '-164c71d2'
+            widget: string
+          - hint: 'Original text: EURO Earned, key: -1d7eacd6'
+            label: Text
+            name: '-1d7eacd6'
+            widget: string
+          - hint: 'Original text: USD earned, key: 150fba71'
+            label: Text
+            name: 150fba71
+            widget: string
+          - hint: 'Original text: AUD earned, key: 27dbc207'
+            label: Text
+            name: 27dbc207
+            widget: string
+          - hint: 'Original text: Income From Upcoming Jobs, key: -5a989545'
+            label: Text
+            name: '-5a989545'
+            widget: string
+          - hint: 'Original text: DIN Incoming, key: -7f4865e3'
+            label: Text
+            name: '-7f4865e3'
+            widget: string
+          - hint: 'Original text: EURO Incoming, key: 7d281019'
+            label: Text
+            name: 7d281019
+            widget: string
+          - hint: 'Original text: USD Incoming, key: 499425c0'
+            label: Text
+            name: 499425c0
+            widget: string
+          - hint: 'Original text: AUD Incoming, key: -2683602a'
+            label: Text
+            name: '-2683602a'
+            widget: string
+          - hint: 'Original text: No items found., key: 3d503d2b'
+            label: Text
+            name: 3d503d2b
+            widget: string
+          - hint: 'Original text: Password, key: 4c641ebb'
+            label: Text
+            name: 4c641ebb
+            widget: string
+          - hint: >-
+              Original text: Incorrect password. Please try again., key:
+              -f5c4b5f
+            label: Text
+            name: '-f5c4b5f'
+            widget: string
+          - hint: 'Original text: Password = webillium2021, key: -5690d63f'
+            label: Text
+            name: '-5690d63f'
+            widget: string
+          - hint: >-
+              Original text: Monitor and maintain your active jobs., key:
+              -21c4c7fb
+            label: Text
+            name: '-21c4c7fb'
+            widget: string
+          - hint: 'Original text: Job name, key: -5fe3fed2'
+            label: Text
+            name: '-5fe3fed2'
+            widget: string
+          - hint: 'Original text: Due Date, key: 7345ca9a'
+            label: Text
+            name: 7345ca9a
+            widget: string
+          - hint: 'Original text: Client Info, key: 558423e3'
+            label: Text
+            name: '558423e3'
+            widget: string
+          - hint: 'Original text: Job Name and Status, key: -ab69f73'
+            label: Text
+            name: '-ab69f73'
+            widget: string
+          - hint: 'Original text: Client Name, key: 558639c0'
+            label: Text
+            name: 558639c0
+            widget: string
+          - hint: 'Original text: Email Address, key: -2b7010d0'
+            label: Text
+            name: '-2b7010d0'
+            widget: string
+          - hint: 'Original text: Action, key: 74946a56'
+            label: Text
+            name: 74946a56
+            widget: string
+          - hint: 'Original text: View all the completed jobs., key: 26f5057a'
+            label: Text
+            name: 26f5057a
+            widget: string
+          - hint: 'Original text: completed on, key: -186a182c'
+            label: Text
+            name: '-186a182c'
+            widget: string
+          - hint: 'Original text: Previous, key: -4811e0e9'
+            label: Text
+            name: '-4811e0e9'
+            widget: string
+          - hint: 'Original text: Next, key: 24ff13'
+            label: Text
+            name: 24ff13
+            widget: string
+          - hint: 'Original text: Naziv klijenta, key: -7a780bbc'
+            label: Text
+            name: '-7a780bbc'
+            widget: string
+          - hint: 'Original text: Client Contact Email, key: -4f497819'
+            label: Text
+            name: '-4f497819'
+            widget: string
+          - hint: 'Original text: Kontakt Email , key: fea0544'
+            label: Text
+            name: fea0544
+            widget: string
+          - hint: 'Original text: Rok Predaje, key: -1ded80f7'
+            label: Text
+            name: '-1ded80f7'
+            widget: string
+          - hint: 'Original text: Project Due Date, key: 7d580fe1'
+            label: Text
+            name: 7d580fe1
+            widget: string
+          - hint: 'Original text: Total Payment Stages:, key: -9075fb1'
+            label: Text
+            name: '-9075fb1'
+            widget: string
+          - hint: 'Original text: Uplatnih faza:, key: -4276e8ff'
+            label: Text
+            name: '-4276e8ff'
+            widget: string
+          - hint: 'Original text: Current Stage: , key: 354e22bd'
+            label: Text
+            name: 354e22bd
+            widget: string
+          - hint: 'Original text: Sadasnja faza:, key: -3c20ebcb'
+            label: Text
+            name: '-3c20ebcb'
+            widget: string
+          - hint: 'Original text: Total Fee, key: 54f1586a'
+            label: Text
+            name: 54f1586a
+            widget: string
+          - hint: 'Original text: Ukupna cena, key: 22d102f1'
+            label: Text
+            name: 22d102f1
+            widget: string
+          - hint: 'Original text: USD, key: 14966'
+            label: Text
+            name: '14966'
+            widget: string
+          - hint: 'Original text: EU, key: 8b0'
+            label: Text
+            name: 8b0
+            widget: string
+          - hint: 'Original text: AUD, key: fe90'
+            label: Text
+            name: fe90
+            widget: string
+          - hint: 'Original text: DIN, key: 10869'
+            label: Text
+            name: '10869'
+            widget: string
+          - hint: 'Original text: Job Requirements, key: 1ad33453'
+            label: Text
+            name: 1ad33453
+            widget: string
+          - hint: 'Original text: Opis, key: 259aeb'
+            label: Text
+            name: 259aeb
+            widget: string
+          - hint: 'Original text: Our Notes, key: 4a898ad'
+            label: Text
+            name: 4a898ad
+            widget: string
+          - hint: 'Original text: Nasi Notes, key: 33fe6f2a'
+            label: Text
+            name: 33fe6f2a
+            widget: string
+          - hint: 'Original text: Webillium Premium DOO, key: 5aa2a247'
+            label: Text
+            name: 5aa2a247
+            widget: string
+          - hint: 'Original text: Sremska Kamenica, key: -2cf7fffb'
+            label: Text
+            name: '-2cf7fffb'
+            widget: string
+          - hint: >-
+              Original text: Novo Selo | 38, Sremska Kamenica 21208, key:
+              2ac251c2
+            label: Text
+            name: 2ac251c2
+            widget: string
+          - hint: 'Original text: Registration Number, key: -3468370'
+            label: Text
+            name: '-3468370'
+            widget: string
+          - hint: 'Original text: 21687065, key: -369f53e7'
+            label: Text
+            name: '-369f53e7'
+            widget: string
+          - hint: 'Original text: Matični broj, key: -2be91214'
+            label: Text
+            name: '-2be91214'
+            widget: string
+          - hint: 'Original text: Tax Identification Number, key: -74fc299a'
+            label: Text
+            name: '-74fc299a'
+            widget: string
+          - hint: 'Original text: 112497545, key: -bdc8d8a'
+            label: Text
+            name: '-bdc8d8a'
+            widget: string
+          - hint: 'Original text: Poreski identifikacioni broj, key: -1c8fa266'
+            label: Text
+            name: '-1c8fa266'
+            widget: string
+          - hint: 'Original text: Invoice, key: -27f124f3'
+            label: Text
+            name: '-27f124f3'
+            widget: string
+          - hint: 'Original text: Faktura, key: 22949b60'
+            label: Text
+            name: 22949b60
+            widget: string
+          - hint: 'Original text: Recipient, key: -57ac6e07'
+            label: Text
+            name: '-57ac6e07'
+            widget: string
+          - hint: 'Original text: Primalac, key: -41c102ad'
+            label: Text
+            name: '-41c102ad'
+            widget: string
+          - hint: 'Original text: Date of issue:, key: 26597b18'
+            label: Text
+            name: 26597b18
+            widget: string
+          - hint: 'Original text: Datum izdavanja:, key: 7d51eb3f'
+            label: Text
+            name: 7d51eb3f
+            widget: string
+          - hint: 'Original text: Value Date:, key: -4b333563'
+            label: Text
+            name: '-4b333563'
+            widget: string
+          - hint: 'Original text: Datum valute:, key: -7299ccdc'
+            label: Text
+            name: '-7299ccdc'
+            widget: string
+          - hint: 'Original text: Payment Details, key: 4d2ea9e8'
+            label: Text
+            name: 4d2ea9e8
+            widget: string
+          - hint: 'Original text: Podaci o plaćanju, key: 5b08e30c'
+            label: Text
+            name: 5b08e30c
+            widget: string
+          - hint: 'Original text: Current Account:, key: -58c6614c'
+            label: Text
+            name: '-58c6614c'
+            widget: string
+          - hint: 'Original text: Trenutni nalog:, key: -1aa08238'
+            label: Text
+            name: '-1aa08238'
+            widget: string
+          - hint: 'Original text: RS35, key: 268463'
+            label: Text
+            name: '268463'
+            widget: string
+          - hint: 'Original text: 160600000113120479, key: 43052ed5'
+            label: Text
+            name: 43052ed5
+            widget: string
+          - hint: 'Original text: 160600000113570947, key: 4a1f193c'
+            label: Text
+            name: 4a1f193c
+            widget: string
+          - hint: 'Original text: 160600000113575894, key: 4a215bee'
+            label: Text
+            name: 4a215bee
+            widget: string
+          - hint: 'Original text: 160600000113573469, key: 4a2063d4'
+            label: Text
+            name: 4a2063d4
+            widget: string
+          - hint: 'Original text: SWIFT:, key: -6d718759'
+            label: Text
+            name: '-6d718759'
+            widget: string
+          - hint: 'Original text: DBDBRSBG, key: -4d02ae3e'
+            label: Text
+            name: '-4d02ae3e'
+            widget: string
+          - hint: 'Original text: The Bank:, key: -cd11331'
+            label: Text
+            name: '-cd11331'
+            widget: string
+          - hint: 'Original text: Banka:, key: 762a5f55'
+            label: Text
+            name: 762a5f55
+            widget: string
+          - hint: 'Original text: BANCA INTESA AD BEOGRAD, key: 894af66'
+            label: Text
+            name: 894af66
+            widget: string
+          - hint: 'Original text: Payment Structure, key: 3a639399'
+            label: Text
+            name: 3a639399
+            widget: string
+          - hint: 'Original text: Your total payment of, key: -728b3b46'
+            label: Text
+            name: '-728b3b46'
+            widget: string
+          - hint: 'Original text: is split up into, key: -433ee2b7'
+            label: Text
+            name: '-433ee2b7'
+            widget: string
+          - hint: 'Original text: payments., key: -528295f'
+            label: Text
+            name: '-528295f'
+            widget: string
+          - hint: 'Original text: You are currently on payment, key: 65769fac'
+            label: Text
+            name: 65769fac
+            widget: string
+          - hint: 'Original text: out of, key: -3bf01417'
+            label: Text
+            name: '-3bf01417'
+            widget: string
+          - hint: 'Original text: Struktura placanja, key: -5f370915'
+            label: Text
+            name: '-5f370915'
+            widget: string
+          - hint: 'Original text: Vaša ukupna uplata od, key: -289ca28f'
+            label: Text
+            name: '-289ca28f'
+            widget: string
+          - hint: 'Original text: je podeljen na, key: -68077859'
+            label: Text
+            name: '-68077859'
+            widget: string
+          - hint: 'Original text: uplate., key: -d886373'
+            label: Text
+            name: '-d886373'
+            widget: string
+          - hint: 'Original text: Trenutno ste na uplati, key: 69852c5d'
+            label: Text
+            name: 69852c5d
+            widget: string
+          - hint: 'Original text: od, key: dd5'
+            label: Text
+            name: dd5
+            widget: string
+          - hint: 'Original text: Description, key: -360d424'
+            label: Text
+            name: '-360d424'
+            widget: string
+          - hint: 'Original text: Quantity, key: -48bd3755'
+            label: Text
+            name: '-48bd3755'
+            widget: string
+          - hint: 'Original text: Kolicina, key: 1d0d761a'
+            label: Text
+            name: 1d0d761a
+            widget: string
+          - hint: 'Original text: 1, key: 31'
+            label: Text
+            name: '31'
+            widget: string
+          - hint: 'Original text: Price, key: 49cc129'
+            label: Text
+            name: 49cc129
+            widget: string
+          - hint: 'Original text: Cena po jedinici, key: b0ab177'
+            label: Text
+            name: b0ab177
+            widget: string
+          - hint: 'Original text: EURO, key: 20a6ed'
+            label: Text
+            name: 20a6ed
+            widget: string
+          - hint: 'Original text: TAX %, key: 4be90d0'
+            label: Text
+            name: 4be90d0
+            widget: string
+          - hint: 'Original text: PDV %, key: 4878867'
+            label: Text
+            name: '4878867'
+            widget: string
+          - hint: 'Original text: 20, key: 63e'
+            label: Text
+            name: 63e
+            widget: string
+          - hint: 'Original text: Total Project Price, key: 6aefa946'
+            label: Text
+            name: 6aefa946
+            widget: string
+          - hint: 'Original text: Total Amount, key: -2671570c'
+            label: Text
+            name: '-2671570c'
+            widget: string
+          - hint: 'Original text: Totalna Svrha, key: 16ba51ff'
+            label: Text
+            name: 16ba51ff
+            widget: string
+          - hint: 'Original text: Gesamtsumme, key: -a042570'
+            label: Text
+            name: '-a042570'
+            widget: string
+          - hint: 'Original text: Total Due:, key: 49390862'
+            label: Text
+            name: '49390862'
+            widget: string
+          - hint: 'Original text: Note to tax exemption, key: -5c729903'
+            label: Text
+            name: '-5c729903'
+            widget: string
+          - hint: >-
+              Original text: VAT is not calculated in accordance with Article
+              12. paragraph 7, item 1 of the Law on VAT, key: 32a6c710
+            label: Text
+            name: 32a6c710
+            widget: string
+          - hint: 'Original text: Generate Invoice, key: 6428b82'
+            label: Text
+            name: 6428b82
+            widget: string
+          - hint: 'Original text: Other Clients, key: -720ca748'
+            label: Text
+            name: '-720ca748'
+            widget: string
+          - hint: >-
+              Original text: Follow up your leads, sometimes they just need a
+              nudge, key: -2bf300b0
+            label: Text
+            name: '-2bf300b0'
+            widget: string
+          - hint: 'Original text: last follow up, key: 4c78d460'
+            label: Text
+            name: 4c78d460
+            widget: string
+          - hint: 'Original text: Requirements, key: -56c1ff50'
+            label: Text
+            name: '-56c1ff50'
+            widget: string
+          - hint: 'Original text: View Requirements, key: -76d2f5d5'
+            label: Text
+            name: '-76d2f5d5'
+            widget: string
+          - hint: 'Original text: Project Details, key: 658dfffb'
+            label: Text
+            name: 658dfffb
+            widget: string
+          - hint: 'Original text: Good things are coming., key: 693e9989'
+            label: Text
+            name: '693e9989'
+            widget: string
+          - hint: 'Original text: due date, key: 6f79f25a'
+            label: Text
+            name: 6f79f25a
+            widget: string
+          - hint: 'Original text: Calculate Website Pricing, key: -2155cbd9'
+            label: Text
+            name: '-2155cbd9'
+            widget: string
+          - hint: >-
+              Original text: First we need the hourly rate, do you know your
+              hourly rate?, key: 4ae1c252
+            label: Text
+            name: 4ae1c252
+            widget: string
+          - hint: 'Original text: Hourly Rate Calculator, key: 4828beb3'
+            label: Text
+            name: 4828beb3
+            widget: string
+          - hint: 'Original text: 1. Your hourly rate, key: 1db40485'
+            label: Text
+            name: 1db40485
+            widget: string
+          - hint: >-
+              Original text: The calculator above will give you a desired hourly
+              rate and and a break even rate. Your years of experience may
+              negatively affect the price and put you in a noncompetitive
+              pricing risk. If you find that you are receiving price estimates
+              well above the competitive average, you may want to change your
+              hourly rate somewhere in between your break even and desired
+              rate., key: 37121e5b
+            label: Text
+            name: 37121e5b
+            widget: text
+          - hint: 'Original text: 2. Years of experience, key: 3b4fd085'
+            label: Text
+            name: 3b4fd085
+            widget: string
+          - hint: >-
+              Original text: The years of experience are based on dozens of
+              website designers/developers years of experience. Naturally, more
+              experienced developers will be able to produce work faster,
+              without much errors or searching online for solution to bugs or
+              how to do something. This calculator will give you an estimated
+              time amount for development based on various experiences. If you
+              find that the time to development is slower or faster than you
+              determine, please change the years of experience. Time is a
+              number, the amount of different types of challenges you have
+              faced, multiple times is the true factor by which we should count
+              the experience by., key: -1eceb53c
+            label: Text
+            name: '-1eceb53c'
+            widget: text
+          - hint: 'Original text: 3. Site Features, key: 213d37f1'
+            label: Text
+            name: 213d37f1
+            widget: string
+          - hint: >-
+              Original text: Please select all the features this project will
+              have:, key: 519b0ec6
+            label: Text
+            name: 519b0ec6
+            widget: string
+          - hint: 'Original text: Subscription form, key: 2eed0dc7'
+            label: Text
+            name: 2eed0dc7
+            widget: string
+          - hint: 'Original text: Enquiry Form, key: -60e755bf'
+            label: Text
+            name: '-60e755bf'
+            widget: string
+          - hint: 'Original text: Popup Form, key: 15f67f8'
+            label: Text
+            name: 15f67f8
+            widget: string
+          - hint: 'Original text: Membership Login, key: 10d4269f'
+            label: Text
+            name: 10d4269f
+            widget: string
+          - hint: 'Original text: Calculator, key: 32f54722'
+            label: Text
+            name: 32f54722
+            widget: string
+          - hint: 'Original text: Blog setup, key: 1831989f'
+            label: Text
+            name: 1831989f
+            widget: string
+          - hint: 'Original text: Site search, key: 9e02881'
+            label: Text
+            name: '9e02881'
+            widget: string
+          - hint: 'Original text: Website slider, key: 74eef826'
+            label: Text
+            name: 74eef826
+            widget: string
+          - hint: 'Original text: Reviews/Testimonials carousel, key: -4eaca2e8'
+            label: Text
+            name: '-4eaca2e8'
+            widget: string
+          - hint: 'Original text: Filtering, key: 42e9994a'
+            label: Text
+            name: 42e9994a
+            widget: string
+          - hint: 'Original text: 4. Other forms, key: 593e0659'
+            label: Text
+            name: '593e0659'
+            widget: string
+          - hint: >-
+              Original text: Please write the total number of other types of
+              forms you may have. The forms above are simple forms most website
+              will have, if you place a number in the field below, it will be
+              calculated as complex forms which are connected to databases or
+              have many fields., key: -72f22418
+            label: Text
+            name: '-72f22418'
+            widget: text
+          - hint: 'Original text: 5. Static Pages, key: 14c35b9'
+            label: Text
+            name: 14c35b9
+            widget: string
+          - hint: 'Original text: 6. CMS pages, key: 59faeaa5'
+            label: Text
+            name: 59faeaa5
+            widget: string
+          - hint: 'Original text: This does not include blog., key: 3eee4a82'
+            label: Text
+            name: 3eee4a82
+            widget: string
+          - hint: 'Original text: 7. Animation level, key: -2d35fb81'
+            label: Text
+            name: '-2d35fb81'
+            widget: string
+          - hint: >-
+              Original text: The type of animation level changes the timeline
+              drastically for any site. Some WebGL animations may take longer
+              then the site itself., key: d19f612
+            label: Text
+            name: d19f612
+            widget: text
+          - hint: 'Original text: Basic/Standard, key: 247cafbe'
+            label: Text
+            name: 247cafbe
+            widget: string
+          - hint: 'Original text: Medium/Semi-complex, key: 3270dab'
+            label: Text
+            name: 3270dab
+            widget: string
+          - hint: 'Original text: Hard/Commplex, key: -2dc71ea1'
+            label: Text
+            name: '-2dc71ea1'
+            widget: string
+          - hint: 'Original text: Examples of animations:, key: -f202f87'
+            label: Text
+            name: '-f202f87'
+            widget: string
+          - hint: 'Original text: Basic (webflow or simple css/js) +, key: 32457bba'
+            label: Text
+            name: 32457bba
+            widget: string
+          - hint: >-
+              Original text: medium (basic, Javascript and frameworks ) +, key:
+              -49863ac0
+            label: Text
+            name: '-49863ac0'
+            widget: string
+          - hint: 'Original text: hard (Medium and webgl-three.js) +, key: 4dea6e86'
+            label: Text
+            name: 4dea6e86
+            widget: string
+          - hint: 'Original text: 8. Additional Time, key: 6aaf8dfc'
+            label: Text
+            name: 6aaf8dfc
+            widget: string
+          - hint: >-
+              Original text: Add any additional time you may need to spend for
+              meetings, revisions, design, travel etc., key: -1c2b8895
+            label: Text
+            name: '-1c2b8895'
+            widget: string
+          - hint: 'Original text: Total Estimated Time to develop, key: 655876cb'
+            label: Text
+            name: 655876cb
+            widget: string
+          - hint: 'Original text: Hours, key: 42ad6ef'
+            label: Text
+            name: 42ad6ef
+            widget: string
+          - hint: >-
+              Original text: Price based on your experience and hourly rate,
+              key: 1a96bc20
+            label: Text
+            name: 1a96bc20
+            widget: string
+          - hint: 'Original text: $USD, key: 11a6c2'
+            label: Text
+            name: 11a6c2
+            widget: string
+          - hint: >-
+              Original text: Thank you! Your submission has been received!, key:
+              5a0ea5a1
+            label: Text
+            name: 5a0ea5a1
+            widget: string
+          - hint: >-
+              Original text: Oops! Something went wrong while submitting the
+              form., key: -7c112e99
+            label: Text
+            name: '-7c112e99'
+            widget: string
+      - label: Links
+        name: links
+        file: cms/_data/links.json
+        fields:
+          - label: Title
+            name: title
+            widget: hidden
+            default: Links
+          - hint: 'Original link: /client-info-list/, key: 1c816065'
+            label: Link
+            name: 1c816065
+            widget: string
+          - hint: 'Original link: #, key: 23'
+            label: Link
+            name: '23'
+            widget: string
+          - hint: 'Original link: /, key: 2f'
+            label: Link
+            name: 2f
+            widget: string
+          - hint: 'Original link: /active-jobs/, key: -2264693f'
+            label: Link
+            name: '-2264693f'
+            widget: string
+          - hint: 'Original link: /follow-ups/, key: -39f834fc'
+            label: Link
+            name: '-39f834fc'
+            widget: string
+          - hint: 'Original link: /up-coming-jobs/, key: -2c765190'
+            label: Link
+            name: '-2c765190'
+            widget: string
+          - hint: 'Original link: /completed-jobs/, key: 5d5f5088'
+            label: Link
+            name: 5d5f5088
+            widget: string
+          - hint: 'Original link: /jobs-calender/, key: -13eb3713'
+            label: Link
+            name: '-13eb3713'
+            widget: string
+          - hint: 'Original link: /website-pricing/, key: -7c53c3b6'
+            label: Link
+            name: '-7c53c3b6'
+            widget: string
+          - hint: >-
+              Original link: https://freelancer-calculator.webflow.io/, key:
+              -461b27f4
+            label: Link
+            name: '-461b27f4'
+            widget: string
+          - hint: 'Original link: https://ecoorigin.com.au/, key: 5e3b58a8'
+            label: Link
+            name: 5e3b58a8
+            widget: string
+          - hint: 'Original link: https://mtp.rs/, key: 233bac9a'
+            label: Link
+            name: 233bac9a
+            widget: string
+          - hint: >-
+              Original link: https://www.ge.com/innovation-barometer/, key:
+              22c84192
+            label: Link
+            name: 22c84192
+            widget: string
+      - label: Images
+        name: images
+        file: cms/_data/images.json
+        fields:
+          - label: Title
+            name: title
+            widget: hidden
+            default: Images
+          - label: Image
+            name: ied1e489
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 27789c17
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-ed1e489'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-78047568'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 6f33293a
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-52770fe1'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-1c994e08'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-52ed14d2'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 5f034238
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-497e202f'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 462a15e3
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 75a9fe7f
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 4eba29fd
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-1ee2c9e1'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: '-3c7812a5'
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+          - label: Image
+            name: 36ddddd3
+            widget: object
+            fields:
+              - name: url
+                label: Image Url
+                widget: image
+                allow_multiple: false
+                required: false
+              - name: alt
+                label: Image Alt
+                widget: string
+                required: false
+publish_mode: editorial_workflow
